@@ -10,9 +10,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   const discount =
     product.price > product.discountedPrice
       ? Math.round(
-          ((product.price - product.discountedPrice) /
-            product.price) *
-            100
+          ((product.price - product.discountedPrice) / product.price) * 100,
         )
       : 0;
 
@@ -45,9 +43,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             {product.title}
           </h2>
 
-          <p className="text-sm text-gray-600">
-            ⭐ {product.rating}/5
-          </p>
+          <p className="text-sm text-gray-600">⭐ {product.rating}/5</p>
 
           <div className="min-h-8">
             {product.tags.length > 0 && (
@@ -76,10 +72,9 @@ export default function ProductCard({ product }: ProductCardProps) {
 
             <p className="text-2xl font-bold text-black">
               $
-              {(discount > 0
-                ? product.discountedPrice
-                : product.price
-              ).toFixed(2)}
+              {(discount > 0 ? product.discountedPrice : product.price).toFixed(
+                2,
+              )}
             </p>
           </div>
         </div>

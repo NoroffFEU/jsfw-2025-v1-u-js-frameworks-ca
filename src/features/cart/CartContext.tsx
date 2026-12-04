@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { Product } from "@/types/product";
 
 type CartItem = Product & {
@@ -22,9 +17,7 @@ type CartContextType = {
   cartTotal: number;
 };
 
-const CartContext = createContext<CartContextType | undefined>(
-  undefined
-);
+const CartContext = createContext<CartContextType | undefined>(undefined);
 
 function getInitialCart(): CartItem[] {
   if (typeof window === "undefined") {
@@ -45,11 +38,7 @@ function getInitialCart(): CartItem[] {
   }
 }
 
-export function CartProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export function CartProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>(getInitialCart);
 
   useEffect(() => {
@@ -63,7 +52,7 @@ export function CartProvider({
   function addToCart(product: Product) {
     setCart((currentCart) => {
       const existingProduct = currentCart.find(
-        (item) => item.id === product.id
+        (item) => item.id === product.id,
       );
 
       if (existingProduct) {
@@ -73,7 +62,7 @@ export function CartProvider({
                 ...item,
                 quantity: item.quantity + 1,
               }
-            : item
+            : item,
         );
       }
 
@@ -96,15 +85,15 @@ export function CartProvider({
                 ...item,
                 quantity: item.quantity - 1,
               }
-            : item
+            : item,
         )
-        .filter((item) => item.quantity > 0)
+        .filter((item) => item.quantity > 0),
     );
   }
 
   function removeFromCart(productId: string) {
     setCart((currentCart) =>
-      currentCart.filter((item) => item.id !== productId)
+      currentCart.filter((item) => item.id !== productId),
     );
   }
 
@@ -112,15 +101,11 @@ export function CartProvider({
     setCart([]);
   }
 
-  const cartCount = cart.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
+  const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
   const cartTotal = cart.reduce(
-    (total, item) =>
-      total + item.discountedPrice * item.quantity,
-    0
+    (total, item) => total + item.discountedPrice * item.quantity,
+    0,
   );
 
   return (
@@ -144,9 +129,7 @@ export function useCart() {
   const context = useContext(CartContext);
 
   if (!context) {
-    throw new Error(
-      "useCart must be used inside CartProvider"
-    );
+    throw new Error("useCart must be used inside CartProvider");
   }
 
   return context;

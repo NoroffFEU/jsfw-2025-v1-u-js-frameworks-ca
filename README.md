@@ -120,7 +120,6 @@ Individual products are retrieved using:
 
 `https://v2.api.noroff.dev/online-shop/{id}`
 
-
 The API logic is located in:
 
 src/lib/api.ts
@@ -133,35 +132,36 @@ src/lib/api.ts
 
 - Clone the repository and install the dependencies:
 
-npm install - 
+npm install -
 Run the development server -
 npm run dev
 
 - Open: http://localhost:3000 in your browser.
 
 ## Available Commands
+
 - Development:
-npm run dev
+  npm run dev
 
 Starts the development server.
 
 - Type checking:
-npx tsc --noEmit
+  npx tsc --noEmit
 
 Checks the project for TypeScript errors.
 
 - Linting:
-npm run lint
+  npm run lint
 
 Runs ESLint to check the code for problems.
 
 - Production build:
-npm run build
+  npm run build
 
 Creates an optimized production build of the application.
 
 - Testing:
-Before submitting the project, the following checks were run successfully:
+  Before submitting the project, the following checks were run successfully:
 
 npx tsc --noEmit
 npm run lint
@@ -185,6 +185,7 @@ A typical user flow is:
 10. Proceed to checkout
 11. View the checkout confirmation
 12. Continue shopping
+
 - Error Handling
 
 The application includes an error page at:
@@ -196,18 +197,18 @@ This provides a user-friendly message if an unexpected application error occurs 
 - A loading page is also included at:
 
 src/app/loading.tsx
+
 ## Accessibility
 
-- The application includes accessibility considerations 
+- The application includes accessibility considerations
 
 - The interface uses Tailwind CSS responsive utilities to adapt the layout for; Mobile devices, Tablets and Desktop screens
-
 
 - The product grid, navigation, product details, cart, and contact form all adapt to different screen sizes.
 
 ## Deployment
 
-The application can be deployed using a Next.js-compatible hosting platform. 
+The application can be deployed using a Next.js-compatible hosting platform.
 
 - For production, run: npm run build
 

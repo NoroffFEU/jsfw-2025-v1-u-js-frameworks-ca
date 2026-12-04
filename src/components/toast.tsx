@@ -1,4 +1,4 @@
- "use client";
+"use client";
 
 import { useEffect } from "react";
 import Link from "next/link";
@@ -13,12 +13,7 @@ type ToastProps = {
   };
 };
 
-export default function Toast({
-  title,
-  message,
-  onClose,
-  action,
-}: ToastProps) {
+export default function Toast({ title, message, onClose, action }: ToastProps) {
   useEffect(() => {
     const timer = setTimeout(() => {
       onClose();
@@ -46,13 +41,9 @@ export default function Toast({
       </div>
 
       <div className="flex-1">
-        <p className="text-sm font-semibold">
-          {title}
-        </p>
+        <p className="text-sm font-semibold">{title}</p>
 
-        <p className="mt-0.5 text-sm text-gray-600">
-          {message}
-        </p>
+        <p className="mt-0.5 text-sm text-gray-600">{message}</p>
       </div>
 
       {action && (

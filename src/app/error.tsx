@@ -7,10 +7,7 @@ type ErrorPageProps = {
   reset: () => void;
 };
 
-export default function ErrorPage({
-  error,
-  reset,
-}: ErrorPageProps) {
+export default function ErrorPage({ error, reset }: ErrorPageProps) {
   useEffect(() => {
     console.error(error);
   }, [error]);
@@ -27,8 +24,7 @@ export default function ErrorPage({
         </h1>
 
         <p className="mt-4 text-gray-600">
-          We could not load this page right now.
-          Please try again.
+          We could not load this page right now. Please try again.
         </p>
 
         <button

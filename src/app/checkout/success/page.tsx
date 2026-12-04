@@ -3,12 +3,10 @@
 import Link from "next/link";
 
 export default function CheckoutSuccessPage() {
-
   return (
     <main className="min-h-screen bg-gray-50 px-6 py-16">
       <div className="mx-auto flex max-w-2xl justify-center">
         <div className="w-full rounded-3xl bg-white p-10 text-center shadow-lg md:p-14">
-
           <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-green-100 text-4xl text-green-600">
             ✓
           </div>
@@ -31,10 +29,8 @@ export default function CheckoutSuccessPage() {
           >
             Continue Shopping
           </Link>
-
         </div>
       </div>
     </main>
   );
 }
-

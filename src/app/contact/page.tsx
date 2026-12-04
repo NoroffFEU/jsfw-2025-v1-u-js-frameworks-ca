@@ -33,36 +33,26 @@ export default function ContactPage() {
     const newErrors: FormErrors = {};
 
     if (formData.name.trim().length < 3) {
-      newErrors.name =
-        "Full name must be at least 3 characters.";
+      newErrors.name = "Full name must be at least 3 characters.";
     }
 
     if (formData.subject.trim().length < 3) {
-      newErrors.subject =
-        "Subject must be at least 3 characters.";
+      newErrors.subject = "Subject must be at least 3 characters.";
     }
 
-    if (
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
-        formData.email
-      )
-    ) {
-      newErrors.email =
-        "Please enter a valid email address.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = "Please enter a valid email address.";
     }
 
     if (formData.message.trim().length < 10) {
-      newErrors.message =
-        "Message must be at least 10 characters.";
+      newErrors.message = "Message must be at least 10 characters.";
     }
 
     return newErrors;
   }
 
   function handleChange(
-    event: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement
-    >
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) {
     const { name, value } = event.target;
 
@@ -79,9 +69,7 @@ export default function ContactPage() {
     setSubmitted(false);
   }
 
-  function handleSubmit(
-    event: FormEvent<HTMLFormElement>
-  ) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const validationErrors = validateForm();
@@ -119,8 +107,8 @@ export default function ContactPage() {
             </h1>
 
             <p className="mt-2 max-w-2xl text-gray-600">
-              Have a question about a product or your order?
-              Send us a message and we will get back to you.
+              Have a question about a product or your order? Send us a message
+              and we will get back to you.
             </p>
           </div>
         </div>
@@ -159,9 +147,7 @@ export default function ContactPage() {
                 />
 
                 {errors.name && (
-                  <p className="mt-2 text-sm text-red-600">
-                    {errors.name}
-                  </p>
+                  <p className="mt-2 text-sm text-red-600">{errors.name}</p>
                 )}
               </div>
 
@@ -188,9 +174,7 @@ export default function ContactPage() {
                 />
 
                 {errors.email && (
-                  <p className="mt-2 text-sm text-red-600">
-                    {errors.email}
-                  </p>
+                  <p className="mt-2 text-sm text-red-600">{errors.email}</p>
                 )}
               </div>
 
@@ -217,9 +201,7 @@ export default function ContactPage() {
                 />
 
                 {errors.subject && (
-                  <p className="mt-2 text-sm text-red-600">
-                    {errors.subject}
-                  </p>
+                  <p className="mt-2 text-sm text-red-600">{errors.subject}</p>
                 )}
               </div>
 
@@ -246,25 +228,23 @@ export default function ContactPage() {
                 />
 
                 {errors.message && (
-                  <p className="mt-2 text-sm text-red-600">
-                    {errors.message}
-                  </p>
+                  <p className="mt-2 text-sm text-red-600">{errors.message}</p>
                 )}
               </div>
             </div>
 
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-  <p className="text-sm text-gray-500">
-    We will never share your information.
-  </p>
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-gray-500">
+                We will never share your information.
+              </p>
 
-  <button
-    type="submit"
-    className="w-full rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-8 py-3.5 font-semibold text-white shadow-md transition hover:scale-105 hover:shadow-xl sm:w-auto"
-  >
-    Send Message
-  </button>
-</div>
+              <button
+                type="submit"
+                className="w-full rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-8 py-3.5 font-semibold text-white shadow-md transition hover:scale-105 hover:shadow-xl sm:w-auto"
+              >
+                Send Message
+              </button>
+            </div>
           </form>
         </div>
       </div>

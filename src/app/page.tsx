@@ -8,11 +8,9 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen bg-gray-50 px-6 py-10">
-    <div className="mx-auto max-w-7xl">
-
-
-    <ProductBrowser products={products} />
-  </div>
+      <div className="mx-auto max-w-7xl">
+        <ProductBrowser products={products} />
+      </div>
     </main>
   );
 }

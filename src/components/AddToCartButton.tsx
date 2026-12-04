@@ -8,9 +8,7 @@ type AddToCartButtonProps = {
   product: Product;
 };
 
-export default function AddToCartButton({
-  product,
-}: AddToCartButtonProps) {
+export default function AddToCartButton({ product }: AddToCartButtonProps) {
   const { addToCart } = useCart();
 
   const [showToast, setShowToast] = useState(false);
@@ -22,10 +20,10 @@ export default function AddToCartButton({
 
   return (
     <>
-    <button
-      type="button"
-      onClick={handleAddToCart}
-      className="
+      <button
+        type="button"
+        onClick={handleAddToCart}
+        className="
         w-fit rounded-full
         bg-gradient-to-r from-amber-500 to-orange-500
         px-10 py-4
@@ -35,11 +33,11 @@ export default function AddToCartButton({
         hover:scale-105
         hover:shadow-xl
       "
-    >
-      Add to Cart
-    </button>
-    
-    {showToast && (
+      >
+        Add to Cart
+      </button>
+
+      {showToast && (
         <Toast
           title="Added to cart"
           message={`${product.title} added to your cart.`}
