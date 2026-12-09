@@ -7,7 +7,16 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "static.noroff.dev",
       },
+      {
+        protocol: "https",
+        hostname: "plus.unsplash.com",
+      },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
     ],
   },
 };
+
 export default nextConfig;
