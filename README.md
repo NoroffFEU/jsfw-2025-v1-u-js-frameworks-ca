@@ -1,104 +1,84 @@
 # Blend Shop
 
-Blend Shop is a online shop built with Next.js, React, TypeScript, and Tailwind CSS.
+Blend Shop is an online shopping application built with **Next.js, React, TypeScript, and Tailwind CSS**.
 
-The application allows users to browse products, search and sort products, view individual product details, add products to a shopping cart, manage cart quantities, and complete a simple checkout flow.
+The application allows users to browse products, search and sort the product catalogue, view individual product details, manage a shopping cart, and complete a simple checkout flow.
+
+**Live Demo:** https://juliesunde-jsframework.netlify.app/
 
 ## Features
 
-### Product browsing
+### Product Browsing
+- Fetches products from the Noroff Online Shop API.
+- Displays products in a responsive grid.
+- Shows product images, ratings, tags, prices, and discounts.
+- Displays discount percentages for products on sale.
 
-- Fetches products from the Noroff Online Shop API
-- Displays products in a responsive grid
-- Shows product images, ratings, tags, prices, and discounts
-- Displays discount percentages when products are on sale
+### Search and Sorting
+- Search products by name.
+- Sort products by:
+  - Recommended
+  - Price: Low to High
+  - Price: High to Low
+  - Highest Rated
+  - Name: A to Z
 
-### Search and sorting
+### Product Details
+Each product has its own details page displaying:
+- Product image, title, and description.
+- Price and discount information.
+- Rating and tags.
+- Customer reviews.
+- Add to Cart button.
 
-Users can search products by name.
+### Shopping Cart
+Users can:
+- Add products to the cart.
+- Increase or decrease product quantities.
+- Remove products.
+- Clear the cart during checkout.
+- View the total number of items and total price.
+- See total savings from discounted products.
 
-Products can also be sorted by:
-
-- Recommended
-- Price: Low to High
-- Price: High to Low
-- Highest Rated
-- Name: A to Z
-
-### Product details
-
-Each product has its own product details page.
-
-The product page includes:
-
-- Product image
-- Product title
-- Product description
-- Price
-- Discount information
-- Rating
-- Tags
-- Customer reviews
-- Add to Cart button
-
-### Shopping cart
-
-The shopping cart allows users to:
-
-- Add products
-- Increase product quantities
-- Decrease product quantities
-- Remove products
-- Clear the cart during checkout
-- View the total number of items
-- View the total price
-- See total savings from discounted products
-
-Cart data is stored in `localStorage` so that the cart can persist when navigating between pages or refreshing the browser.
+Cart data is stored in `localStorage`, allowing it to persist when navigating between pages or refreshing the browser.
 
 ### Checkout
-
 The checkout flow includes:
+- Order summary.
+- Total items and savings.
+- Free shipping.
+- Total price.
+- Checkout confirmation page.
 
-- Order summary
-- Total items
-- Total savings
-- Free shipping
-- Total price
-- Checkout confirmation page
+After checkout, users receive a confirmation message.
 
-After checkout, the user is shown a confirmation message.
-
-### Contact page
-
+### Contact Page
 The contact page includes a form with validation for:
+- Full name.
+- Email address.
+- Subject.
+- Message.
 
-- Full name
-- Email address
-- Subject
-- Message
-
-Validation messages are displayed when the input does not meet the required criteria.
-
-A success toast notification is displayed when the form is submitted successfully.
+Validation messages are displayed when input does not meet the required criteria. A success toast notification is shown when the form is submitted successfully.
 
 ### Notifications
+Toast notifications provide feedback for actions such as:
+- Adding products to the cart.
+- Removing products.
+- Submitting the contact form.
 
-Toast notifications are used for user feedback, including:
+### Responsive Design
+The application is designed for mobile devices, tablets, and desktop screens. The navigation includes a mobile dropdown menu for smaller screens.
 
-- Product added to cart
-- Product removed from cart
-- Contact form submitted
+## Improvements Made
 
-### Responsive design
+The project was refined to improve consistency, usability, and code readability.
 
-The application is designed to work across different screen sizes.
-
-The navigation includes a mobile dropdown menu for smaller screens.
+- **Consistent product cards:** Improved card heights and alignment by reserving space for product titles and tags and aligning prices.
+- **More compact product pages:** Adjusted product images and spacing to create a more balanced layout and make important information and the Add to Cart button easier to reach.
+- **Code consistency:** Used Prettier to format the codebase consistently and improve readability and maintainability.
 
 ## Technologies
-
-The project was built using:
 
 - Next.js
 - React
@@ -122,103 +102,84 @@ Individual products are retrieved using:
 
 The API logic is located in:
 
-src/lib/api.ts
+`src/lib/api.ts`
 
 ## Getting Started
 
-- Make sure you have Node.js and npm installed.
+Make sure Node.js and npm are installed.
 
-- Install dependencies
+Clone the repository and install dependencies:
 
-- Clone the repository and install the dependencies:
+```bash
+npm install
+```
 
-npm install -
-Run the development server -
+Start the development server:
+
+```bash
 npm run dev
+```
 
-- Open: http://localhost:3000 in your browser.
+Open `http://localhost:3000` in your browser.
 
 ## Available Commands
 
-- Development:
-  npm run dev
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the development server. |
+| `npx tsc --noEmit` | Checks for TypeScript errors. |
+| `npm run lint` | Runs ESLint. |
+| `npm run build` | Creates an optimized production build. |
 
-Starts the development server.
+### Testing
 
-- Type checking:
-  npx tsc --noEmit
+The following checks were run successfully before submission:
 
-Checks the project for TypeScript errors.
-
-- Linting:
-  npm run lint
-
-Runs ESLint to check the code for problems.
-
-- Production build:
-  npm run build
-
-Creates an optimized production build of the application.
-
-- Testing:
-  Before submitting the project, the following checks were run successfully:
-
-npx tsc --noEmit
-npm run lint
-npm run build
-
-All three commands complete without errors.
+- `npx tsc --noEmit`
+- `npm run lint`
+- `npm run build`
 
 ## User Flow
 
-A typical user flow is:
+1. Open the shop.
+2. Browse available products.
+3. Search for a product or sort the product list.
+4. Select a product.
+5. View the product details.
+6. Add the product to the cart.
+7. Open the cart.
+8. Adjust quantities or remove products.
+9. Review the order summary.
+10. Proceed to checkout.
+11. View the checkout confirmation.
+12. Continue shopping.
 
-1. Open the shop
-2. Browse available products
-3. Search for a product or sort the product list
-4. Select a product
-5. View the product details
-6. Add the product to the cart
-7. Open the cart
-8. Adjust the quantity or remove products
-9. Review the order summary
-10. Proceed to checkout
-11. View the checkout confirmation
-12. Continue shopping
+## Error Handling
 
-- Error Handling
+The application includes an error page at `src/app/error.tsx`, which displays a user-friendly message if an unexpected error occurs.
 
-The application includes an error page at:
+A loading page is also included at `src/app/loading.tsx`.
 
-src/app/error.tsx
+## Accessibility and Responsive Design
 
-This provides a user-friendly message if an unexpected application error occurs and allows the user to try again.
-
-- A loading page is also included at:
-
-src/app/loading.tsx
-
-## Accessibility
-
-- The application includes accessibility considerations
-
-- The interface uses Tailwind CSS responsive utilities to adapt the layout for; Mobile devices, Tablets and Desktop screens
-
-- The product grid, navigation, product details, cart, and contact form all adapt to different screen sizes.
+The interface uses Tailwind CSS responsive utilities to adapt to different screen sizes. The product grid, navigation, product details, cart, and contact form are designed to work across mobile devices, tablets, and desktop screens.
 
 ## Deployment
 
-The application can be deployed using a Next.js-compatible hosting platform.
+The application is deployed and available here:
 
-- For production, run: npm run build
+https://juliesunde-jsframework.netlify.app/
 
-### Author
+For production builds, run:
 
-Created as part of the Noroff Front-End Development / JavaScript Frameworks coursework.
+```bash
+npm run build
+```
 
-### License
+## Author
+
+Created as part of the Noroff Front-End Development JavaScript Frameworks coursework.
+
+## License
 
 This project was created for educational purposes.
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
